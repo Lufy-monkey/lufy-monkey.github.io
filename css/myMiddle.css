@@ -1,0 +1,135 @@
+
+html {
+  background-color: #eeeeee; 
+}
+
+img {
+  max-width: 100%;
+}
+
+body { 
+  font-family: Georgia, serif;
+  color: #000;
+  background-color: #ffffff; 
+  text-align:center; /* for IE */
+  margin-top: 30px; 
+  margin-bottom: 30px;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1160px;
+}
+
+
+*{
+   margin:0;
+   padding:0;
+}
+
+ul{
+  padding-left: 1.4em;
+}
+
+li{
+  padding-left: 1.4em;
+  margin-left:  2.4em;
+}
+
+
+table#middle{
+    margin-left:auto;
+    margin-right:auto;
+}
+/*
+ *  following is to remove table border
+ */
+table#noborder {
+    border: none;
+}
+#noborder td {
+    padding: 2px;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    text-align: left;
+    border: none;
+}
+#noborder tr.heading {
+    border-bottom: none;
+}
+
+table#noborder-mid {
+    border: none;
+    margin-left:auto;
+    margin-right:auto;
+}
+#noborder-mid td {
+    padding: 2px;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    text-align: left;
+    border: none;
+}
+#noborder-mid tr.heading {
+    border-bottom: none;
+}
+
+:root {
+  --accent: #750F6D;
+}
+
+h1, h2, h3, a, a > tt {
+  color: var(--accent);
+}
+
+.education-list {
+  list-style: none;
+  padding: 0;
+}
+
+.education-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 4rem;
+  grid-template-areas: "details dates logo";
+  align-items: start;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.45rem;
+  padding: 0;
+  line-height: 1.4;
+}
+
+.education-details { grid-area: details; }
+.education-school { color: inherit; font-weight: bold; }
+.education-date { grid-area: dates; text-align: right; }
+.education-logo {
+  grid-area: logo;
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  aspect-ratio: 8 / 7;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Compensate for the white margins in each school's source artwork. */
+.education-logo--cuhk {
+  transform: translateY(-0.2rem);
+}
+.education-logo--kth {
+  clip-path: inset(12% 16%);
+  transform: scale(1.28);
+}
+.education-logo--scut {
+  transform: scale(0.84);
+}
+
+/* Allow for the taller visible KTH crest when spacing the next row. */
+@media (min-width: 701px) {
+  .education-list > li:has(.education-logo--kth) { margin-bottom: 0.7rem; }
+}
+
+@media (max-width: 700px) {
+  .education-list > li {
+    grid-template-columns: minmax(0, 1fr) 3rem;
+    grid-template-areas: "details logo" "dates logo";
+  }
+  .education-date { text-align: left; }
+}
